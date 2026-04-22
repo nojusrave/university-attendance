@@ -1,0 +1,316 @@
+/* 1. GLOBAL & FONTS */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+
+body {
+  margin: 0;
+  background-color: #000;
+  font-family: 'Inter', sans-serif;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* 2. LAYOUT CONTAINERS */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+  min-height: 100vh;
+}
+
+.nav-header {
+  width: 100%;
+  max-width: 1180px; 
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 20px;
+}
+
+.main-content {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  align-items: stretch; 
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: 1180px;
+}
+
+/* 3. HEADER & LOGO */
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.university-logo {
+  height: 150px;
+  width: auto;
+}
+
+.system-title {
+  border-left: 2px solid #fff;
+  padding-left: 20px;
+}
+
+.system-title h1 {
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+/* 4. WEBCAM FRAME */
+.video-frame {
+  position: relative;
+  border: 4px solid #fff;
+  padding: 10px;
+  background: #000;
+  transition: all 0.3s ease-in-out;
+}
+
+.video-frame.detected {
+  border-color: #00ff00; 
+  box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+}
+
+.video-frame::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: rgba(97, 218, 251, 0.5);
+  animation: scan 3s linear infinite;
+}
+
+.video-frame::before {
+  content: 'RAVENSBOURNE_SYSTEM_v1.0';
+  position: absolute;
+  top: -25px;
+  left: 0;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #61dafb;
+}
+
+/* 5. CLASS SELECTOR & MANUAL ENTRY */
+.manual-entry {
+  width: 240px; 
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.class-selector {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 5px;
+}
+
+.class-btn {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+  border-radius: 2px;
+}
+
+.class-btn.active {
+  box-shadow: 0 0 10px rgba(97, 218, 251, 0.4);
+  border: 1px solid #61dafb !important;
+}
+
+.input-group {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.input-group input {
+  background: rgba(0,0,0,0.5);
+  border: 1px solid #444;
+  color: white;
+  padding: 10px;
+  font-family: 'Courier New', monospace;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: #61dafb;
+}
+
+.input-group button {
+  background: #fff;
+  color: #000;
+  border: none;
+  padding: 10px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-transform: uppercase;
+}
+
+.input-group button:hover {
+  background: #61dafb;
+}
+
+/* 6. LOG CONTAINER */
+.log-container {
+  width: 320px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  flex-direction: column;
+}
+
+.log-header {
+  background: #fff;
+  color: #000;
+  font-size: 10px;
+  font-weight: 900;
+  padding: 8px 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.log-body {
+  padding: 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  overflow-y: auto;
+  color: #61dafb;
+  flex-grow: 1;
+}
+
+.log-entry {
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 6px;
+  line-height: 1.4;
+}
+
+.log-time {
+  color: #888;
+  margin-right: 5px;
+}
+
+/* 7. STATUS BOX */
+.status-box {
+  margin: 40px auto; 
+  padding: 25px;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 4px solid #fff;
+  width: 100%;
+  max-width: 1180px; 
+  box-sizing: border-box;
+  transition: all 0.4s ease;
+}
+
+.status-box:has(.name-tag) {
+  border-left-color: #61dafb;
+  background: rgba(97, 218, 251, 0.08);
+}
+
+.status-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  color: #888;
+  letter-spacing: 2px;
+  margin-bottom: 5px;
+}
+
+.status-text {
+  font-size: 24px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.name-tag {
+  color: #61dafb;
+  text-shadow: 0 0 10px rgba(97, 218, 251, 0.3);
+}
+
+.course-tag {
+  color: #888;
+  font-size: 16px;
+  margin-left: 15px;
+  font-weight: 400;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  padding-left: 15px;
+  letter-spacing: 2px;
+}
+
+/* 8. BUTTONS & ANIMATIONS */
+.export-btn {
+  background: transparent;
+  border: 2px solid #ffffff;
+  color: #ffffff;
+  padding: 12px 28px;
+  font-weight: 900;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.export-btn:hover {
+  background: #fff;
+  color: #000;
+}
+
+.reset-btn {
+  margin-top: 10px;
+  background: transparent !important;
+  border: 1px solid rgba(255, 75, 75, 0.4) !important;
+  color: #ff4b4b !important;
+  padding: 8px;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.reset-btn:hover {
+  background: #ff4b4b !important;
+  color: white !important;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+.blink {
+  animation: blinker 1.5s linear infinite;
+  color: #ff4b4b;
+  margin-right: 5px;
+}
+
+@keyframes blinker {
+  50% { opacity: 0; }
+}
+
+.loading-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 480px;
+  width: 640px;
+  background: #111;
+  color: #444;
+}
